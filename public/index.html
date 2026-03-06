@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1a1a2e" />
+  <title>ASU Alumni Mixer Bingo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="entry-page">
+  <div class="entry-container">
+    <div class="entry-card">
+      <div class="logo">
+        <span class="logo-title">ASU Alumni Mixer</span>
+        <span class="logo-bingo">
+          <span class="logo-b">B</span>
+          <span class="logo-i">I</span>
+          <span class="logo-n">N</span>
+          <span class="logo-g">G</span>
+          <span class="logo-o">O</span>
+        </span>
+      </div>
+      <p class="entry-subtitle">Answer questions to mark your card.<br>Get <strong>1 line</strong> to win!</p>
+
+      <form id="nameForm" class="name-form" autocomplete="off">
+        <label for="playerName" class="form-label">Enter your full name to begin</label>
+        <input
+          type="text"
+          id="playerName"
+          name="playerName"
+          class="name-input"
+          placeholder="Your full name"
+          maxlength="60"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+          required
+        />
+        <p id="nameError" class="error-msg" aria-live="polite"></p>
+        <button type="submit" class="btn-primary">Play Now</button>
+      </form>
+
+      <a href="leaderboard.html" class="leaderboard-link">View Leaderboard</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('nameForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('playerName').value.trim();
+      const errorEl = document.getElementById('nameError');
+
+      if (name.length < 2) {
+        errorEl.textContent = 'Please enter your full name (at least 2 characters).';
+        return;
+      }
+      errorEl.textContent = '';
+      sessionStorage.setItem('playerName', name);
+      window.location.href = 'game.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1a1a2e" />
+  <title>Bingo! - Leaderboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="leaderboard-page">
+
+  <header class="game-header">
+    <a href="index.html" class="back-btn" aria-label="Back to home">&#8592;</a>
+    <div class="header-center">
+      <span class="page-title">Leaderboard</span>
+    </div>
+    <div></div>
+  </header>
+
+  <main class="leaderboard-container">
+    <div id="loadingMsg" class="loading-msg">Loading...</div>
+    <div id="emptyMsg" class="empty-msg" style="display:none;">No scores yet. Be the first to finish!</div>
+    <ol class="leaderboard-list" id="leaderboardList" style="display:none;"></ol>
+  </main>
+
+  <div class="play-cta">
+    <a href="index.html" class="btn-primary">Play Now</a>
+  </div>
+
+  <script src="leaderboard.js"></script>
+</body>
+</html>

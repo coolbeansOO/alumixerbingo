@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1a1a2e" />
+  <title>Bingo! - Play</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="game-page">
+
+  <!-- Top bar -->
+  <header class="game-header">
+    <a href="index.html" class="back-btn" aria-label="Back to home">&#8592;</a>
+    <div class="header-center">
+      <span class="player-name-display" id="playerNameDisplay"></span>
+      <span class="timer" id="timer">00:00</span>
+    </div>
+    <div class="line-counter" id="lineCounter">
+      <span id="linesCompleted">0</span>/1
+    </div>
+  </header>
+
+  <!-- BINGO column headers -->
+  <div class="bingo-headers">
+    <span>B</span><span>I</span><span>N</span><span>G</span><span>O</span>
+  </div>
+
+  <!-- Bingo card grid -->
+  <main class="bingo-grid" id="bingoGrid" role="grid" aria-label="Bingo card"></main>
+
+  <!-- How to Play popup -->
+  <div class="htp-overlay" id="htpOverlay" role="dialog" aria-modal="true" aria-label="How to play">
+    <div class="htp-card">
+      <div class="htp-icon">&#127918;</div>
+      <h2 class="htp-title">How to Play</h2>
+      <p class="htp-text">Click on a square and type in your answer</p>
+      <button class="btn-primary" id="htpDismiss">Got it!</button>
+    </div>
+  </div>
+
+  <!-- Answer modal -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalQuestion">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close">&#x2715;</button>
+      <p class="modal-question" id="modalQuestion"></p>
+      <form id="answerForm" autocomplete="off">
+        <input
+          type="text"
+          id="answerInput"
+          class="answer-input"
+          placeholder="Type your answer..."
+          inputmode="text"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+          maxlength="100"
+        />
+        <p id="answerFeedback" class="answer-feedback" aria-live="polite"></p>
+        <button type="submit" class="btn-primary">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Win overlay -->
+  <div class="win-overlay" id="winOverlay" role="dialog" aria-modal="true">
+    <div class="win-card">
+      <div class="win-banner">BINGO!</div>
+      <p class="win-name" id="winName"></p>
+      <p class="win-time-label">Your time</p>
+      <p class="win-time" id="winTime"></p>
+      <p class="win-rank" id="winRank"></p>
+      <div class="win-actions">
+        <a href="leaderboard.html" class="btn-primary">See Leaderboard</a>
+        <a href="index.html" class="btn-secondary">Play Again</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
