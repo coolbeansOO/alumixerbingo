@@ -53,6 +53,15 @@ app.post('/api/submit', (req, res) => {
   res.json({ success: true, rank });
 });
 
+app.post('/api/reset', (req, res) => {
+  const { password } = req.body;
+  if (password !== 'Apple1100') {
+    return res.status(401).json({ error: 'Incorrect password' });
+  }
+  writeLeaderboard([]);
+  res.json({ success: true });
+});
+
 app.listen(PORT, () => {
   console.log(`Bingo game server running at http://localhost:${PORT}`);
 });

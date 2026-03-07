@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1a1a2e" />
+  <title>Admin - Bingo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="entry-page">
+  <div class="entry-container">
+    <div class="entry-card">
+      <h1 class="admin-title">Admin Panel</h1>
+      <p class="entry-subtitle">Reset the leaderboard to remove all scores.</p>
+
+      <form id="resetForm" class="name-form" autocomplete="off">
+        <label for="adminPassword" class="form-label">Admin password</label>
+        <input
+          type="password"
+          id="adminPassword"
+          class="name-input"
+          placeholder="Enter password"
+          maxlength="60"
+          required
+        />
+        <p id="resetFeedback" class="error-msg" aria-live="polite"></p>
+        <button type="submit" class="btn-danger">Reset Leaderboard</button>
+      </form>
+
+      <a href="leaderboard.html" class="leaderboard-link">View Leaderboard</a>
+    </div>
+  </div>
+
+  <style>
+    .admin-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      text-align: center;
+      color: var(--text);
+    }
+    .btn-danger {
+      display: inline-block;
+      width: 100%;
+      padding: 16px 24px;
+      background: #c0392b;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.2s, transform 0.1s;
+      touch-action: manipulation;
+      min-height: 56px;
+    }
+    .btn-danger:active { background: #a93226; transform: scale(0.98); }
+    .success-msg { color: #2ecc71; font-size: 0.9rem; min-height: 18px; }
+  </style>
+
+  <script>
+    document.getElementById('resetForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const password = document.getElementById('adminPassword').value;
+      const feedback = document.getElementById('resetFeedback');
+
+      feedback.textContent = 'Working...';
+      feedback.className = 'error-msg';
+
+      try {
+        const res = await fetch('/api/reset', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password })
+        });
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          feedback.textContent = 'Leaderboard cleared successfully!';
+          feedback.className = 'success-msg';
+          document.getElementById('adminPassword').value = '';
+        } else {
+          feedback.textContent = data.error || 'Something went wrong.';
+          feedback.className = 'error-msg';
+        }
+      } catch {
+        feedback.textContent = 'Could not connect to the server.';
+        feedback.className = 'error-msg';
+      }
+    });
+  </script>
+</body>
+</html>
